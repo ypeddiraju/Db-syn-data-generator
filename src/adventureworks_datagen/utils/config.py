@@ -26,6 +26,7 @@ class DatabaseConfig:
     password: Optional[str] = None
     use_windows_auth: bool = True
     driver: str = "ODBC Driver 17 for SQL Server"
+    port: Optional[int] = None
     connection_timeout: int = 30
     command_timeout: int = 300
 

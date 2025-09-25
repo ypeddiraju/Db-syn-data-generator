@@ -25,7 +25,8 @@ class DatabaseConnection:
                  use_windows_auth: bool = True,
                  connection_timeout: int = 30,
                  command_timeout: int = 300,
-                 driver: str = "ODBC Driver 17 for SQL Server"):
+                 driver: str = "ODBC Driver 17 for SQL Server",
+                 port: Optional[int] = None):
         """
         Initialize database connection configuration.
         
@@ -38,6 +39,7 @@ class DatabaseConnection:
             connection_timeout: Connection timeout in seconds
             command_timeout: Command timeout in seconds
             driver: ODBC driver name
+            port: SQL Server port number (optional)
         """
         self.server = server
         self.database = database
@@ -47,6 +49,7 @@ class DatabaseConnection:
         self.connection_timeout = connection_timeout
         self.command_timeout = command_timeout
         self.driver = driver
+        self.port = port
         self.connection: Optional[pyodbc.Connection] = None
         self.cursor: Optional[pyodbc.Cursor] = None
         
@@ -55,11 +58,16 @@ class DatabaseConnection:
     
     def _build_connection_string(self) -> str:
         """Build ODBC connection string based on configuration."""
+        # Handle server with port
+        server_part = f"{self.server},{self.port}" if self.port else self.server
+        
         parts = [
             f"DRIVER={{{self.driver}}}",
-            f"SERVER={self.server}",
+            f"SERVER={server_part}",
             f"DATABASE={self.database}",
             f"Connection Timeout={self.connection_timeout}",
+            "TrustServerCertificate=yes",  # For cloud SQL connections
+            "Encrypt=yes",  # Enable encryption
         ]
         
         if self.use_windows_auth:
