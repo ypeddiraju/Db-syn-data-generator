@@ -1,0 +1,28 @@
+{
+  "database": {
+    "server": "localhost",
+    "database": "AdventureWorks2019",
+    "username": null,
+    "password": null,
+    "use_windows_auth": true,
+    "driver": "ODBC Driver 17 for SQL Server",
+    "connection_timeout": 30,
+    "command_timeout": 300
+  },
+  "generation": {
+    "default_records_per_table": 100000,
+    "batch_size": 1000,
+    "null_probability": 0.05,
+    "preserve_existing_data": true,
+    "max_workers": 4,
+    "enable_progress_bar": true,
+    "enable_schema_validation": true,
+    "enable_dry_run": false
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "file_path": "logs/datagen.log",
+    "enable_detailed_logging": false
+  }
+}

@@ -1,0 +1,43 @@
+# Adventure Works Data Generator Requirements
+
+# Database connectivity
+pyodbc>=5.0.1
+
+# Data generation
+faker>=19.12.0
+
+# Configuration management
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# CLI and utilities
+click>=8.1.7
+colorama>=0.4.6
+rich>=13.7.0
+tqdm>=4.66.1
+
+# Logging and monitoring
+structlog>=23.2.0
+
+# Data handling
+pandas>=2.1.4
+numpy>=1.24.4
+
+# Development dependencies
+# Testing
+pytest>=7.4.3
+pytest-cov>=4.1.0
+pytest-mock>=3.12.0
+
+# Code quality
+black>=23.12.0
+flake8>=6.1.0
+mypy>=1.7.1
+isort>=5.13.2
+
+# Documentation
+sphinx>=7.2.6
+sphinx-rtd-theme>=1.3.0
+
+# Development utilities
+pre-commit>=3.6.0
